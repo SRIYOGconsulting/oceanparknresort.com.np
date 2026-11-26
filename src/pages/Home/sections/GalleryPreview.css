@@ -1,0 +1,139 @@
+/* A look around: same simple horizontal scroll as "Things to do".
+   Desktop: pinned, row moves right -> left with the page scroll (GSAP).
+   Mobile / reduced motion: swipeable strip. */
+.look {
+    position: relative;
+    overflow: hidden;
+}
+
+.look__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+}
+.look__title {
+    font-size: clamp(2rem, 4vw, 3.25rem);
+}
+.look__desc {
+    margin: 0;
+}
+
+/* Card: photo with the caption written over it */
+.look__card {
+    position: relative;
+    flex: none;
+    overflow: hidden;
+    margin: 0;
+    border-radius: 20px;
+    color: var(--color-white);
+    background: var(--color-navy);
+}
+.look__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.look__content {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: var(--space-4) var(--space-3) var(--space-3);
+    background: linear-gradient(
+        180deg,
+        rgba(0, 33, 87, 0),
+        rgba(0, 33, 87, 0.88)
+    );
+}
+.look__card-title {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--color-white);
+}
+
+.look__progress {
+    display: none;
+}
+
+/* Mobile / reduced motion: swipe strip */
+.look__track {
+    display: flex;
+    align-items: stretch;
+    gap: var(--space-3);
+    padding: 0 var(--gutter) var(--space-2);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+}
+.look__track::-webkit-scrollbar {
+    display: none;
+}
+.look__intro {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+}
+.look__card {
+    width: min(80vw, 360px);
+    aspect-ratio: 3 / 4;
+    scroll-snap-align: center;
+}
+
+@media (min-width: 1024px) {
+    .look__track {
+        align-items: center;
+    }
+    .look__intro {
+        flex: none;
+        width: min(30vw, 420px);
+    }
+    .look__card {
+        width: 340px;
+    }
+}
+
+/* Desktop with motion: pinned */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .look {
+        display: flex;
+        align-items: center;
+        height: 100svh;
+        min-height: 600px;
+        padding: var(--header-height) 0 56px;
+    }
+    .look__track {
+        width: max-content;
+        gap: var(--space-3);
+        padding: 0 var(--gutter);
+        overflow: visible;
+        scroll-snap-type: none;
+        will-change: transform;
+    }
+    .look__card {
+        width: min(32vw, 460px);
+        height: min(60vh, 520px);
+        aspect-ratio: auto;
+        scroll-snap-align: none;
+    }
+    .look__progress {
+        position: absolute;
+        left: var(--gutter);
+        right: var(--gutter);
+        bottom: var(--space-4);
+        height: 3px;
+        border-radius: 3px;
+        overflow: hidden;
+        background: rgba(0, 33, 87, 0.15);
+    }
+    .look__bar {
+        display: block;
+        width: 100%;
+        height: 100%;
+        background: var(--color-blue);
+        transform: scaleX(0);
+        transform-origin: left center;
+    }
+}

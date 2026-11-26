@@ -1,0 +1,51 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-body);
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--text);
+    background: var(--bg);
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-navy);
+}
+
+a {
+    color: var(--link);
+}
+
+.container {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.section-alt {
+    background: var(--bg-alt);
+}
+.section-dark {
+    background: var(--bg-dark);
+    color: var(--text-on-dark);
+}
+.section-dark h1,
+.section-dark h2,
+.section-dark h3 {
+    color: var(--text-on-dark);
+}
+
+.page-offset {
+    padding-top: var(--header-height);
+}

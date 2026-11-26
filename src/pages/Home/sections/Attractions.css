@@ -1,0 +1,137 @@
+/* Things to do: simple horizontal scroll.
+   Desktop: pinned, row moves right -> left with the page scroll (GSAP).
+   Mobile / reduced motion: swipeable strip. */
+   .things {
+    position: relative;
+    overflow: hidden;
+}
+
+.things__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+}
+.things__title {
+    font-size: clamp(2rem, 4vw, 3.25rem);
+}
+.things__desc {
+    margin: 0;
+}
+
+/* Card: photo with text written over it */
+.things__card {
+    position: relative;
+    flex: none;
+    overflow: hidden;
+    border-radius: 20px;
+    color: var(--color-white);
+    background: var(--color-navy);
+}
+.things__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.things__content {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: var(--space-4) var(--space-3) var(--space-3);
+    background: linear-gradient(180deg, rgba(0, 33, 87, 0), rgba(0, 33, 87, 0.88));
+}
+.things__card-title {
+    margin: 0;
+    font-size: 1.5rem;
+    color: var(--color-white);
+}
+.things__text {
+    margin: var(--space-1) 0 0;
+    line-height: 1.55;
+    color: var(--color-white);
+}
+
+.things__progress {
+    display: none;
+}
+
+/* Mobile / reduced motion: swipe strip */
+.things__track {
+    display: flex;
+    align-items: stretch;
+    gap: var(--space-3);
+    padding: 0 var(--gutter) var(--space-2);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+}
+.things__track::-webkit-scrollbar {
+    display: none;
+}
+.things__intro {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+}
+.things__card {
+    width: min(80vw, 360px);
+    aspect-ratio: 3 / 4;
+    scroll-snap-align: center;
+}
+
+@media (min-width: 1024px) {
+    .things__track {
+        align-items: center;
+    }
+    .things__intro {
+        flex: none;
+        width: min(30vw, 420px);
+    }
+    .things__card {
+        width: 340px;
+    }
+}
+
+/* Desktop with motion: pinned */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .things {
+        display: flex;
+        align-items: center;
+        height: 100svh;
+        min-height: 600px;
+        padding: var(--header-height) 0 56px;
+    }
+    .things__track {
+        width: max-content;
+        gap: var(--space-3);
+        padding: 0 var(--gutter);
+        overflow: visible;
+        scroll-snap-type: none;
+        will-change: transform;
+    }
+    .things__card {
+        width: min(32vw, 460px);
+        height: min(60vh, 520px);
+        aspect-ratio: auto;
+        scroll-snap-align: none;
+    }
+    .things__progress {
+        position: absolute;
+        left: var(--gutter);
+        right: var(--gutter);
+        bottom: var(--space-4);
+        height: 3px;
+        border-radius: 3px;
+        overflow: hidden;
+        background: rgba(0, 33, 87, 0.15);
+    }
+    .things__bar {
+        display: block;
+        width: 100%;
+        height: 100%;
+        background: var(--color-blue);
+        transform: scaleX(0);
+        transform-origin: left center;
+    }
+}

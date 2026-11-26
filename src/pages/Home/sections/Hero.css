@@ -1,0 +1,200 @@
+.hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100svh; /* exactly one screen, no scroll */
+    min-height: 560px;
+    overflow: hidden;
+    background: var(--color-navy);
+    color: var(--color-white);
+}
+/* ---------- Background image + flat overlay ---------- */
+.hero__bg {
+    /* taller than the hero so the scroll parallax never shows an edge */
+    position: absolute;
+    top: -8%;
+    left: 0;
+    width: 100%;
+    height: 116%;
+    object-fit: cover;
+}
+.hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 33, 87, 0.35);
+}
+
+/* ---------- Main content: centered both ways ---------- */
+.hero__inner {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: var(--page-max);
+    margin: 0 auto;
+    /* top padding reserves the space under the fixed navbar */
+    padding: var(--header-height) var(--gutter) 0;
+    text-align: center;
+}
+
+.hero__content {
+    max-width: 760px;
+}
+
+.hero__title {
+    margin: 0;
+    font-size: clamp(2.5rem, 5vw, 4.25rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--color-white);
+}
+
+.hero__text {
+    margin: var(--space-4) auto 0;
+    max-width: 560px;
+    font-size: 1.125rem;
+    line-height: 1.7;
+    color: var(--color-white);
+}
+
+.hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-top: var(--space-5);
+}
+
+/* ---------- Facts: one long horizontal card ---------- */
+.hero__facts-bar {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: calc(980px + var(--gutter) * 2);
+    margin: 0 auto;
+    padding: 0 var(--gutter) var(--space-5);
+}
+
+.hero__facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin: 0;
+    padding: var(--space-3) 0;
+    list-style: none;
+    background: var(--color-white);
+    border-radius: 20px;
+    box-shadow: 0 24px 48px -24px rgba(0, 33, 87, 0.5);
+}
+
+.hero__fact {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0 var(--space-3);
+    text-align: left;
+}
+.hero__fact + .hero__fact {
+    border-left: 1px solid var(--border);
+}
+
+.hero__fact-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--color-blue-tint);
+    color: var(--color-blue-dark);
+    transition: background 0.3s ease, color 0.3s ease;
+}
+/* hover motion lives on the svg: the wrapper is animated by GSAP */
+.hero__fact-icon svg {
+    width: 26px;
+    height: 26px;
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.hero__fact:hover .hero__fact-icon {
+    background: var(--color-blue);
+    color: var(--color-white);
+}
+.hero__fact:hover .hero__fact-icon svg {
+    transform: rotate(-10deg) scale(1.12);
+}
+
+.hero__fact-value {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-navy);
+    font-variant-numeric: tabular-nums;
+}
+.hero__fact-label {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.875rem;
+    line-height: 1.35;
+    color: var(--color-navy);
+}
+
+/* ---------- Tablet / mobile ---------- */
+@media (max-width: 1023px) {
+    .hero {
+        height: auto;
+        min-height: 0;
+        max-height: none;
+    }
+    .hero__inner {
+        padding: calc(var(--header-height) + var(--space-6)) var(--gutter)
+            var(--space-7);
+    }
+}
+
+@media (max-width: 640px) {
+    .hero__facts {
+        grid-template-columns: 1fr;
+        padding: var(--space-1) 0;
+    }
+    .hero__fact {
+        justify-content: flex-start;
+        padding: var(--space-2) var(--space-3);
+    }
+    .hero__fact + .hero__fact {
+        border-left: 0;
+        border-top: 1px solid var(--border);
+    }
+    .hero__actions .btn {
+        flex: 1 1 100%;
+    }
+}
+
+@media (min-width: 1024px) and (max-height: 700px) {
+    .hero__title {
+        font-size: clamp(2rem, 4vw, 3rem);
+    }
+    .hero__text {
+        margin-top: var(--space-3);
+        font-size: 1rem;
+    }
+    .hero__actions {
+        margin-top: var(--space-4);
+    }
+    .hero__facts {
+        padding: var(--space-2) 0;
+    }
+    .hero__fact-icon {
+        width: 44px;
+        height: 44px;
+    }
+    .hero__facts-bar {
+        padding-bottom: var(--space-3);
+    }
+}
