@@ -3,8 +3,13 @@ import PageHeader from "@/components/ui/PageHeader/PageHeader";
 import CtaPanel from "@/components/ui/CtaPanel/CtaPanel";
 import Button from "@/components/ui/Button/Button";
 import useDocumentTitle from "@/hooks/useDocumentTitle";
-import { facilityDetails, conferenceHall, activities } from "@/data/pages";
+import { facilitySections, conferenceHall, activities } from "@/data/pages";
 import "../pages.css";
+
+// Keeps anchor targets clear of the fixed header when linked from the footer
+const anchorOffset = {
+    scrollMarginTop: "calc(var(--header-height) + var(--space-4))",
+};
 
 export default function Facilities() {
     useDocumentTitle("Facilities");
@@ -26,10 +31,14 @@ export default function Facilities() {
                         Our facilities
                     </h2>
                     <div className="pg-features">
-                        {facilityDetails.map(
+                        {facilitySections.map(
                             ({ title, text, image, alt }, i) => (
                                 <div
                                     key={title}
+                                    id={title
+                                        .toLowerCase()
+                                        .replace(/\s+/g, "-")}
+                                    style={anchorOffset}
                                     className={`pg-split ${
                                         i % 2 ? "pg-split--reverse" : ""
                                     }`}
@@ -55,8 +64,9 @@ export default function Facilities() {
                     </div>
 
                     <div
+                        id="conference-hall"
                         className="note"
-                        style={{ marginTop: "var(--space-6)" }}
+                        style={{ marginTop: "var(--space-6)", ...anchorOffset }}
                     >
                         <p>
                             <strong>Conference hall:</strong> {conferenceHall}
@@ -65,28 +75,6 @@ export default function Facilities() {
                             Enquire
                         </Link>
                     </div>
-                </div>
-            </section>
-
-            <section
-                className="section section--tint"
-                aria-labelledby="what-to-do"
-            >
-                <div className="section__inner">
-                    <div className="section-header">
-                        <h2 id="what-to-do" className="section-header__title">
-                            What can you do?
-                        </h2>
-                    </div>
-                    <ol className="pg-tiles">
-                        {activities.map(({ title, text }, i) => (
-                            <li key={title} className="pg-tile">
-                                <span className="pg-tile__num">{i + 1}</span>
-                                <h3 className="pg-tile__title">{title}</h3>
-                                <p className="pg-tile__text">{text}</p>
-                            </li>
-                        ))}
-                    </ol>
                 </div>
             </section>
 

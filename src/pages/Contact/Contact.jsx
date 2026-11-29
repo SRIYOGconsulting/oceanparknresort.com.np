@@ -4,6 +4,7 @@ import Button from "@/components/ui/Button/Button";
 import useDocumentTitle from "@/hooks/useDocumentTitle";
 import { contact, social } from "@/data/footer";
 import { openMail } from "@/lib/mailto";
+import EmailLink from "@/components/ui/EmailLink/EmailLink";
 import "../pages.css";
 
 export default function Contact() {
@@ -51,7 +52,7 @@ export default function Contact() {
                             </li>
                             <li className="pg-info__item">
                                 <span className="pg-info__label">Email</span>
-                                <a href={`mailto:${contact.email}`}>{contact.email}</a>
+                                <EmailLink to={contact.email} />
                             </li>
                             <li className="pg-info__item">
                                 <span className="pg-info__label">Opening hours</span>

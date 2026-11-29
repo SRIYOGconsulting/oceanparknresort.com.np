@@ -4,6 +4,8 @@ import lodging from "../assets/images/home/lodging.jpg";
 import restaurant from "../assets/images/home/restaurant.jpg";
 import gym from "../assets/images/home/health-club.jpg";
 
+import { attractions } from "./home";
+
 export { galleryPreview as galleryAll } from "./home";
 
 export const aboutPage = {
@@ -40,6 +42,21 @@ export const facilityDetails = [
         image: gym,
         alt: "The gym",
     },
+];
+
+// Every facility shown on the Facilities page, in the same order as the
+// footer links. Each title becomes the section's id (e.g. "wave-pool").
+const byTitle = (list, title) => list.find((item) => item.title === title);
+
+export const facilitySections = [
+    byTitle(facilityDetails, "Water Park"),
+    byTitle(attractions, "Wave Pool"),
+    byTitle(attractions, "Rain Dance"),
+    byTitle(attractions, "Water Slides"),
+    byTitle(attractions, "Swimming Pool"),
+    byTitle(facilityDetails, "Health Club"),
+    byTitle(facilityDetails, "Restaurant"),
+    byTitle(facilityDetails, "Lodging"),
 ];
 
 export const conferenceHall =
@@ -114,7 +131,10 @@ export const lodgingRates = {
         ["Deluxe Single", "NRs 5,000", "$60"],
         ["Extra Bed", "NRs 1,000", "$10"],
     ],
-    included: ["Free Wi-Fi and breakfast", "Free access to the pool, gym and park"],
+    included: [
+        "Free Wi-Fi and breakfast",
+        "Free access to the pool, gym and park",
+    ],
 };
 
 export const visitTypes = [

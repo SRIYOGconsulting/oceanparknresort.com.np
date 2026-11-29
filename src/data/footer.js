@@ -9,15 +9,15 @@ export const exploreLinks = [
 ];
 
 export const facilityLinks = [
-    "Water Park",
-    "Wave Pool",
-    "Rain Dance",
-    "Water Slides",
-    "Swimming Pool",
-    "Health Club",
-    "Restaurant",
-    "Lodging",
-    "Conference Hall",
+    { label: "Water Park", to: "/facilities#water-park" },
+    { label: "Wave Pool", to: "/facilities#wave-pool" },
+    { label: "Rain Dance", to: "/facilities#rain-dance" },
+    { label: "Water Slides", to: "/facilities#water-slides" },
+    { label: "Swimming Pool", to: "/facilities#swimming-pool" },
+    { label: "Health Club", to: "/facilities#health-club" },
+    { label: "Restaurant", to: "/facilities#restaurant" },
+    { label: "Lodging", to: "/facilities#lodging" },
+    { label: "Conference Hall", to: "/facilities#conference-hall" },
 ];
 
 export const contact = {

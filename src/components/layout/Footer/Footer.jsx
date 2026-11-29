@@ -1,7 +1,11 @@
 import { Link } from "react-router-dom";
 import logo from "@/assets/images/brand/logo.png";
 import { exploreLinks, facilityLinks, contact, social } from "@/data/footer";
+import EmailLink from "@/components/ui/EmailLink/EmailLink";
+import { Facebook, YouTube } from "./SocialIcons";
 import "./Footer.css";
+
+const socialIcons = { Facebook, YouTube };
 
 export default function Footer() {
     const year = new Date().getFullYear();
@@ -29,17 +33,22 @@ export default function Footer() {
                             className="footer__social"
                             aria-label="Social media"
                         >
-                            {social.map(({ label, href }) => (
-                                <li key={label}>
-                                    <a
-                                        href={href}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                    >
-                                        {label}
-                                    </a>
-                                </li>
-                            ))}
+                            {social.map(({ label, href }) => {
+                                const Icon = socialIcons[label];
+                                return (
+                                    <li key={label}>
+                                        <a
+                                            href={href}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            aria-label={`${label} (opens in a new tab)`}
+                                            title={label}
+                                        >
+                                            {Icon ? <Icon /> : label}
+                                        </a>
+                                    </li>
+                                );
+                            })}
                         </ul>
                     </div>
 
@@ -63,9 +72,11 @@ export default function Footer() {
                     {/* Facilities */}
                     <div className="footer__col">
                         <h2 className="footer__heading">Facilities</h2>
-                        <ul className="footer__list footer__list--plain">
-                            {facilityLinks.map((name) => (
-                                <li key={name}>{name}</li>
+                        <ul className="footer__list">
+                            {facilityLinks.map(({ label, to }) => (
+                                <li key={label}>
+                                    <Link to={to}>{label}</Link>
+                                </li>
                             ))}
                         </ul>
                     </div>
@@ -82,9 +93,7 @@ export default function Footer() {
                                     </li>
                                 ))}
                                 <li>
-                                    <a href={`mailto:${contact.email}`}>
-                                        {contact.email}
-                                    </a>
+                                    <EmailLink to={contact.email} />
                                 </li>
                             </ul>
                             <p>{contact.hours}</p>
