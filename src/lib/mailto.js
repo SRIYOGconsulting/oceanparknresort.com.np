@@ -1,10 +1,3 @@
-// There is no backend yet, so forms open the visitor's email app
-// with everything filled in. Swap this for an API call later.
-//
-// On desktop we open a Gmail compose window in a new tab, because a plain
-// mailto: link does nothing for people with no mail app set up. On phones
-// we keep mailto:, which opens the mail app already installed.
-
 const isMobile = () =>
     typeof navigator !== "undefined" &&
     /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);

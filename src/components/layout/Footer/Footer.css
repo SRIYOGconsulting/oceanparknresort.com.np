@@ -1,7 +1,7 @@
 .footer {
-    background: var(--color-navy);
-    color: var(--color-white);
-    border-top: 1px solid rgba(255, 255, 255, 0.15); /* separates it from the navy CTA band */
+    background: var(--color-white);
+    color: var(--color-navy);
+    border-top: 1px solid var(--border);
 }
 
 .footer__inner {
@@ -27,7 +27,7 @@
     max-width: 360px;
     margin: var(--space-3) 0 0;
     line-height: 1.7;
-    color: rgba(255, 255, 255, 0.85);
+    color: var(--color-navy);
 }
 .footer__social {
     display: flex;
@@ -43,14 +43,16 @@
     justify-content: center;
     width: 40px;
     height: 40px;
-    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: var(--color-navy);
+    border: 1px solid rgba(0, 33, 87, 0.3);
     border-radius: 50%;
     background-image: none; /* no underline on icon links */
     transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 .footer__social a:hover {
-    background-color: rgba(255, 255, 255, 0.18);
-    border-color: var(--color-white);
+    color: var(--color-white);
+    background-color: var(--color-navy);
+    border-color: var(--color-navy);
 }
 
 /* ---------- Columns ---------- */
@@ -59,7 +61,7 @@
     font-family: var(--font-heading);
     font-size: 1.125rem;
     font-weight: 600;
-    color: var(--color-white);
+    color: var(--color-navy);
 }
 
 .footer__list {
@@ -70,13 +72,13 @@
     list-style: none;
 }
 .footer__list--plain li {
-    color: rgba(255, 255, 255, 0.85);
+    color: var(--color-navy);
 }
 
 .footer__address {
     font-style: normal;
     line-height: 1.7;
-    color: rgba(255, 255, 255, 0.85);
+    color: var(--color-navy);
 }
 .footer__address p {
     margin: 0 0 var(--space-2);
@@ -87,7 +89,7 @@
 
 /* ---------- Links ---------- */
 .footer a {
-    color: var(--color-white);
+    color: var(--color-navy);
     text-decoration: none;
     background-image: linear-gradient(currentColor, currentColor);
     background-repeat: no-repeat;
@@ -99,7 +101,7 @@
     background-size: 100% 1px; /* thin underline grows in on hover */
 }
 .footer a:focus-visible {
-    outline: 2px solid var(--color-white);
+    outline: 2px solid var(--color-blue);
     outline-offset: 4px;
     border-radius: 4px;
 }
@@ -111,9 +113,9 @@
 .footer__bottom {
     margin-top: var(--space-7);
     padding-top: var(--space-3);
-    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    border-top: 1px solid var(--border);
     font-size: 0.875rem;
-    color: rgba(255, 255, 255, 0.85);
+    color: var(--color-navy);
 }
 .footer__bottom p {
     margin: 0;

@@ -1,7 +1,5 @@
 import { useRef } from "react";
 import Button from "@/components/ui/Button/Button";
-import waterVideo from "@/assets/videos/water.mp4";
-import waterPoster from "@/assets/images/backgrounds/water-poster.jpg";
 import useGsap from "@/hooks/useGsap";
 import { gsap, SplitText } from "@/lib/gsap";
 import "./CtaBand.css";
@@ -10,36 +8,6 @@ export default function CtaBand() {
     const ref = useRef(null);
 
     useGsap(ref, ({ root, q, track }) => {
-        // Water video drifts slower than the page
-        gsap.fromTo(
-            q(".cta__video"),
-            { yPercent: -8 },
-            {
-                yPercent: 8,
-                ease: "none",
-                scrollTrigger: {
-                    trigger: root,
-                    start: "top bottom",
-                    end: "bottom top",
-                    scrub: true,
-                },
-            }
-        );
-
-        // Wave edge slides endlessly
-        gsap.to(q(".cta__wave--front svg"), {
-            xPercent: -50,
-            duration: 14,
-            ease: "none",
-            repeat: -1,
-        });
-        gsap.to(q(".cta__wave--back svg"), {
-            xPercent: -50,
-            duration: 22,
-            ease: "none",
-            repeat: -1,
-        });
-
         // Title: letters wave in
         track(
             SplitText.create(q(".cta__title")[0], {
@@ -72,20 +40,6 @@ export default function CtaBand() {
 
     return (
         <section className="cta" aria-labelledby="cta-title" ref={ref}>
-            <video
-                className="cta__video"
-                src={waterVideo}
-                poster={waterPoster}
-                autoPlay
-                muted
-                loop
-                playsInline
-                preload="auto"
-                aria-hidden="true"
-                tabIndex={-1}
-            />
-            <div className="cta__overlay" aria-hidden="true" />
-
             <div className="section__inner cta__inner">
                 <h2 id="cta-title" className="cta__title">
                     Plan your visit

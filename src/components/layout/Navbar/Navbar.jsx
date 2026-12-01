@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import logo from "@/assets/images/brand/logo.png";
 import "./Navbar.css";
 import Button from "@/components/ui/Button/Button";
+import { CalendarIcon } from "@/components/ui/Icons/Icons";
 
 const links = [
     { to: "/", label: "Home" },
@@ -39,7 +40,9 @@ export default function Navbar() {
 
     return (
         <header
-            className={`navbar ${transparent ? "navbar--transparent" : ""}`}
+            className={`navbar ${transparent ? "navbar--transparent" : ""} ${
+                scrolled ? "navbar--scrolled" : ""
+            }`}
         >
             <div className="navbar__inner">
                 {/* Section 1: Logo */}
@@ -81,6 +84,7 @@ export default function Navbar() {
                         variant="primary"
                         className="navbar__cta navbar__cta--mobile"
                     >
+                        <CalendarIcon width={20} height={20} />
                         Book Online
                     </Button>
                 </nav>
@@ -92,6 +96,7 @@ export default function Navbar() {
                         variant={transparent ? "light" : "primary"}
                         className="navbar__cta navbar__cta--desktop"
                     >
+                        <CalendarIcon width={20} height={20} />
                         Book Online
                     </Button>
                     <button

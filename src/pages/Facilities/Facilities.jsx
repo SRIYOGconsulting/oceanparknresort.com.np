@@ -78,6 +78,28 @@ export default function Facilities() {
                 </div>
             </section>
 
+            <section
+                className="section section--tint"
+                aria-labelledby="what-to-do"
+            >
+                <div className="section__inner">
+                    <div className="section-header">
+                        <h2 id="what-to-do" className="section-header__title">
+                            What can you do?
+                        </h2>
+                    </div>
+                    <ol className="pg-tiles">
+                        {activities.map(({ title, text }, i) => (
+                            <li key={title} className="pg-tile">
+                                <span className="pg-tile__num">{i + 1}</span>
+                                <h3 className="pg-tile__title">{title}</h3>
+                                <p className="pg-tile__text">{text}</p>
+                            </li>
+                        ))}
+                    </ol>
+                </div>
+            </section>
+
             <CtaPanel
                 title="Ready to visit?"
                 text="Check the rates or book your day online."

@@ -4,9 +4,15 @@
     left: 0;
     right: 0;
     z-index: 100;
-    background: var(--color-white);
+    background: rgba(255, 255, 255, 0.92);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
-    transition: background 0.25s ease, border-color 0.25s ease;
+    transition: background 0.25s ease, border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+.navbar--scrolled {
+    box-shadow: 0 8px 24px -12px rgba(0, 33, 87, 0.28);
 }
 
 /* Full width, three equal-weight columns */
@@ -44,16 +50,19 @@
 .navbar__list {
     display: flex;
     align-items: center;
-    gap: var(--space-5);
+    gap: var(--space-1);
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
+/* Pill links: a soft tint appears on hover and for the current page */
 .navbar__link {
     position: relative;
     display: inline-block;
-    padding: var(--space-1) 0;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    transition: background-color 0.2s ease, color 0.2s ease;
     font-family: var(--font-heading);
     font-size: 1rem;
     font-weight: 500;
@@ -61,25 +70,23 @@
     text-decoration: none;
     white-space: nowrap;
 }
-.navbar__link::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 2px;
-    background: var(--color-blue);
-    transform: scaleX(0);
-    transition: transform 0.2s ease;
+.navbar__link:hover {
+    background: var(--color-blue-tint);
 }
-.navbar__link:hover::after,
-.navbar__link.is-active::after {
-    transform: scaleX(1);
+.navbar__link.is-active {
+    color: var(--color-blue-dark);
+    font-weight: 600;
+    background: var(--color-blue-tint);
 }
 
 /* ---------- Button (styles live in ui/Button) ---------- */
 .navbar .navbar__cta {
     min-height: 48px;
+}
+.navbar .navbar__cta .btn__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
 }
 .navbar .navbar__cta--mobile {
     display: none;
@@ -179,10 +186,12 @@
         display: block;
         padding: var(--space-2) 0;
         font-size: 1rem;
+        border-radius: 0;
         border-bottom: 1px solid var(--border);
     }
-    .navbar__link::after {
-        display: none;
+    .navbar__link:hover,
+    .navbar__link.is-active {
+        background: transparent;
     }
     .navbar__link.is-active {
         color: var(--color-blue-dark);
@@ -198,13 +207,17 @@
 /* ---------- Transparent state (home page, top of page) ---------- */
 .navbar--transparent {
     background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
     border-bottom-color: transparent;
 }
 .navbar--transparent .navbar__link {
     color: var(--color-white);
 }
-.navbar--transparent .navbar__link::after {
-    background: var(--color-white);
+.navbar--transparent .navbar__link:hover,
+.navbar--transparent .navbar__link.is-active {
+    color: var(--color-white);
+    background: rgba(255, 255, 255, 0.18);
 }
 .navbar--transparent .navbar__bars,
 .navbar--transparent .navbar__bars::before,
