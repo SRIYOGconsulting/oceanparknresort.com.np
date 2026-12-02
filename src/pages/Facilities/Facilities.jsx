@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import PageHeader from "@/components/ui/PageHeader/PageHeader";
 import CtaPanel from "@/components/ui/CtaPanel/CtaPanel";
 import Button from "@/components/ui/Button/Button";
+import SkeletonImage from "@/components/ui/SkeletonImage/SkeletonImage";
 import useDocumentTitle from "@/hooks/useDocumentTitle";
 import { facilitySections, conferenceHall, activities } from "@/data/pages";
 import "../pages.css";
@@ -44,7 +45,7 @@ export default function Facilities() {
                                     }`}
                                 >
                                     <div className="pg-split__media">
-                                        <img
+                                        <SkeletonImage
                                             src={image}
                                             alt={alt}
                                             width="800"

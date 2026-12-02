@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import Button from "@/components/ui/Button/Button";
+import SkeletonImage from "@/components/ui/SkeletonImage/SkeletonImage";
 import { about } from "@/data/home";
 import useGsap from "@/hooks/useGsap";
 import { gsap } from "@/lib/gsap";
@@ -60,7 +61,7 @@ export default function About() {
         <section className="section" aria-labelledby="about-title" ref={ref}>
             <div className="section__inner about">
                 <div className="about__media">
-                    <img
+                    <SkeletonImage
                         className="about__image"
                         src={about.image}
                         alt={about.alt}

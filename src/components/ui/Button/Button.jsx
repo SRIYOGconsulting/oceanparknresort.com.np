@@ -1,15 +1,6 @@
 import { Link } from "react-router-dom";
 import "./Button.css";
 
-/**
- * <Button to="/booking">      router link
- * <Button href="tel:...">     plain anchor
- * <Button onClick={...}>      real <button>
- * type="submit" works for forms.
- * variant: primary | light | outline | outline-light
- *
- * The hover effect is pure CSS: water rises through the button.
- */
 export default function Button({
     to,
     href,
@@ -18,7 +9,11 @@ export default function Button({
     children,
     ...rest
 }) {
-    const classes = ["btn", variant !== "primary" && `btn--${variant}`, className]
+    const classes = [
+        "btn",
+        variant !== "primary" && `btn--${variant}`,
+        className,
+    ]
         .filter(Boolean)
         .join(" ");
 

@@ -5,11 +5,13 @@ import useDocumentTitle from "@/hooks/useDocumentTitle";
 import { contact, social } from "@/data/footer";
 import { openMail } from "@/lib/mailto";
 import EmailLink from "@/components/ui/EmailLink/EmailLink";
+import Required from "@/components/ui/Required/Required";
 import "../pages.css";
 
 export default function Contact() {
     useDocumentTitle("Contact Us");
     const [sent, setSent] = useState(false);
+    const [mapLoaded, setMapLoaded] = useState(false);
 
     const onSubmit = (e) => {
         e.preventDefault();
@@ -79,13 +81,12 @@ export default function Contact() {
 
                         <form className="pg-form" onSubmit={onSubmit}>
                             <h2 className="pg-form__title">Send an email</h2>
-                            <p className="pg-form__hint">
-                                Fields marked * are required. Sending opens your
-                                email app with your message filled in.
-                            </p>
+
                             <div className="pg-form__grid">
                                 <div className="pg-field">
-                                    <label htmlFor="c-name">Name *</label>
+                                    <label htmlFor="c-name">
+                                        Name <Required />
+                                    </label>
                                     <input
                                         id="c-name"
                                         name="name"
@@ -95,7 +96,9 @@ export default function Contact() {
                                     />
                                 </div>
                                 <div className="pg-field">
-                                    <label htmlFor="c-email">Email *</label>
+                                    <label htmlFor="c-email">
+                                        Email <Required />
+                                    </label>
                                     <input
                                         id="c-email"
                                         name="email"
@@ -105,7 +108,9 @@ export default function Contact() {
                                     />
                                 </div>
                                 <div className="pg-field pg-field--full">
-                                    <label htmlFor="c-subject">Subject *</label>
+                                    <label htmlFor="c-subject">
+                                        Subject <Required />
+                                    </label>
                                     <input
                                         id="c-subject"
                                         name="subject"
@@ -114,7 +119,9 @@ export default function Contact() {
                                     />
                                 </div>
                                 <div className="pg-field pg-field--full">
-                                    <label htmlFor="c-message">Message *</label>
+                                    <label htmlFor="c-message">
+                                        Message <Required />
+                                    </label>
                                     <textarea
                                         id="c-message"
                                         name="message"
@@ -123,24 +130,19 @@ export default function Contact() {
                                 </div>
                             </div>
                             <Button type="submit">Send Email</Button>
-                            {sent && (
-                                <p
-                                    className="pg-form__hint"
-                                    role="status"
-                                    style={{ marginTop: "var(--space-2)" }}
-                                >
-                                    Your email app should now be open. If not,
-                                    write to {contact.email}.
-                                </p>
-                            )}
                         </form>
                     </div>
 
-                    <div className="pg-map">
+                    <div
+                        className={`pg-map ${
+                            mapLoaded ? "is-loaded" : "skeleton"
+                        }`}
+                    >
                         <iframe
                             title="Map showing Ocean Park & Resort in Itahari"
                             src="https://www.google.com/maps?q=26.6513,87.2803&z=15&output=embed"
                             loading="lazy"
+                            onLoad={() => setMapLoaded(true)}
                             referrerPolicy="no-referrer-when-downgrade"
                         />
                     </div>

@@ -1,13 +1,18 @@
 import { useRef } from "react";
 import Button from "@/components/ui/Button/Button";
+import SkeletonImage from "@/components/ui/SkeletonImage/SkeletonImage";
+import SwipeDots from "@/components/ui/SwipeDots/SwipeDots";
 import { galleryPreview } from "@/data/home";
 import useGsap from "@/hooks/useGsap";
+import useSwipeIndex from "@/hooks/useSwipeIndex";
 import { gsap, SplitText } from "@/lib/gsap";
 import { splitWords } from "@/lib/animations";
 import "./GalleryPreview.css";
 
 export default function GalleryPreview() {
     const ref = useRef(null);
+    const trackRef = useRef(null);
+    const [active, goTo] = useSwipeIndex(trackRef, ".look__card");
 
     useGsap(ref, ({ root, q, desktop, track }) => {
         const cards = q(".look__card");
@@ -45,7 +50,7 @@ export default function GalleryPreview() {
         }
 
         // Desktop: pin the section and move the row right -> left
-        const row = q(".look__track")[0];
+        const row = q(".look__row")[0];
         const distance = () => Math.max(0, row.scrollWidth - window.innerWidth);
 
         const move = gsap.to(row, {
@@ -110,7 +115,7 @@ export default function GalleryPreview() {
             aria-labelledby="gallery-title"
             ref={ref}
         >
-            <div className="look__track">
+            <div className="look__row">
                 <div className="look__intro">
                     <h2
                         id="gallery-title"
@@ -126,22 +131,31 @@ export default function GalleryPreview() {
                     </Button>
                 </div>
 
-                {galleryPreview.map(({ src, alt, title }) => (
-                    <figure key={src} className="look__card">
-                        <img
-                            className="look__img"
-                            src={src}
-                            alt={alt}
-                            width="640"
-                            height="480"
-                            loading="lazy"
-                        />
-                        <figcaption className="look__content">
-                            <span className="look__card-title">{title}</span>
-                        </figcaption>
-                    </figure>
-                ))}
+                <div className="look__track" ref={trackRef}>
+                    {galleryPreview.map(({ src, alt, title }) => (
+                        <figure key={src} className="look__card">
+                            <SkeletonImage
+                                className="look__img"
+                                src={src}
+                                alt={alt}
+                                width="640"
+                                height="480"
+                                loading="lazy"
+                            />
+                            <figcaption className="look__content">
+                                <span className="look__card-title">{title}</span>
+                            </figcaption>
+                        </figure>
+                    ))}
+                </div>
             </div>
+
+            <SwipeDots
+                count={galleryPreview.length}
+                index={active}
+                onSelect={goTo}
+                label="photo"
+            />
 
             <div className="look__progress" aria-hidden="true">
                 <span className="look__bar" />

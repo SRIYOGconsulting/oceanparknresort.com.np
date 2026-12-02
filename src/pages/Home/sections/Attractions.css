@@ -1,6 +1,6 @@
-/* Things to do: simple horizontal scroll.
-   Desktop: pinned, row moves right -> left with the page scroll (GSAP).
-   Mobile / reduced motion: swipeable strip. */
+/* Things to do: horizontal scroll section.
+   Mobile / tablet: intro on top, then a swipeable strip with the next card peeking in + dot pager.
+   Desktop with motion: pinned, the whole row moves right -> left with the page scroll (GSAP). */
    .things {
     position: relative;
     overflow: hidden;
@@ -11,19 +11,24 @@
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-2);
+    padding: 0 var(--gutter);
+    margin-bottom: var(--space-4);
 }
 .things__title {
     font-size: clamp(2rem, 4vw, 3.25rem);
 }
 .things__desc {
+    max-width: 520px;
     margin: 0;
+    font-size: 1.0625rem;
 }
 
-/* Card: photo with text written over it */
+/* Card: photo with the text written over it */
 .things__card {
     position: relative;
     flex: none;
     overflow: hidden;
+    margin: 0;
     border-radius: 20px;
     color: var(--color-white);
     background: var(--color-navy);
@@ -38,18 +43,32 @@
 .things__content {
     position: absolute;
     inset: auto 0 0 0;
-    padding: var(--space-4) var(--space-3) var(--space-3);
-    background: linear-gradient(180deg, rgba(0, 33, 87, 0), rgba(0, 33, 87, 0.88));
+    padding: var(--space-7) var(--space-3) var(--space-3);
+    background: linear-gradient(
+        180deg,
+        rgba(0, 33, 87, 0),
+        rgba(0, 33, 87, 0.55) 40%,
+        rgba(0, 33, 87, 0.92)
+    );
 }
 .things__card-title {
     margin: 0;
-    font-size: 1.5rem;
+    font-size: 1.375rem;
     color: var(--color-white);
 }
 .things__text {
     margin: var(--space-1) 0 0;
+    font-size: 0.9375rem;
     line-height: 1.55;
     color: var(--color-white);
+}
+@media (min-width: 1024px) {
+    .things__card-title {
+        font-size: 1.5rem;
+    }
+    .things__text {
+        font-size: 1rem;
+    }
 }
 
 .things__progress {
@@ -58,11 +77,13 @@
 
 /* Mobile / reduced motion: swipe strip */
 .things__track {
+    position: relative; /* items measure their position from the strip */
     display: flex;
     align-items: stretch;
-    gap: var(--space-3);
-    padding: 0 var(--gutter) var(--space-2);
+    gap: var(--space-2);
+    padding: 0 var(--gutter) var(--space-1);
     overflow-x: auto;
+    overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     scroll-padding-inline: var(--gutter);
     scrollbar-width: none;
@@ -70,26 +91,28 @@
 .things__track::-webkit-scrollbar {
     display: none;
 }
-.things__intro {
-    flex: 0 0 100%;
-    scroll-snap-align: start;
-}
 .things__card {
-    width: min(80vw, 360px);
-    aspect-ratio: 3 / 4;
-    scroll-snap-align: center;
+    width: min(78vw, 340px);
+    aspect-ratio: 4 / 5;
+    scroll-snap-align: start;
 }
 
 @media (min-width: 1024px) {
-    .things__track {
+    .things__row {
+        display: grid;
+        grid-template-columns: minmax(280px, 30%) minmax(0, 1fr);
         align-items: center;
     }
     .things__intro {
-        flex: none;
-        width: min(30vw, 420px);
+        margin-bottom: 0;
+    }
+    .things__track {
+        gap: var(--space-3);
+        padding-left: 0;
     }
     .things__card {
         width: 340px;
+        aspect-ratio: 3 / 4;
     }
 }
 
@@ -102,13 +125,24 @@
         min-height: 600px;
         padding: var(--header-height) 0 56px;
     }
-    .things__track {
-        width: max-content;
+    .things__row {
+        display: flex;
+        align-items: center;
         gap: var(--space-3);
+        width: max-content;
         padding: 0 var(--gutter);
+        will-change: transform;
+    }
+    .things__intro {
+        flex: none;
+        width: min(30vw, 420px);
+        padding: 0;
+    }
+    .things__track {
+        gap: var(--space-3);
+        padding: 0;
         overflow: visible;
         scroll-snap-type: none;
-        will-change: transform;
     }
     .things__card {
         width: min(32vw, 460px);

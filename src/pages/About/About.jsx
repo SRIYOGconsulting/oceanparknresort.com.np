@@ -1,6 +1,7 @@
 import PageHeader from "@/components/ui/PageHeader/PageHeader";
 import CtaPanel from "@/components/ui/CtaPanel/CtaPanel";
 import Button from "@/components/ui/Button/Button";
+import SkeletonImage from "@/components/ui/SkeletonImage/SkeletonImage";
 import useDocumentTitle from "@/hooks/useDocumentTitle";
 import { aboutPage } from "@/data/pages";
 import { attractions } from "@/data/home";
@@ -27,7 +28,7 @@ export default function About() {
                 <div className="section__inner">
                     <div className="pg-split">
                         <div className="pg-split__media">
-                            <img
+                            <SkeletonImage
                                 src={aboutPage.image}
                                 alt={aboutPage.alt}
                                 width="800"
@@ -92,7 +93,7 @@ export default function About() {
                     <ul className="pg-cards pg-cards--five">
                         {attractions.map(({ title, text, image, alt }) => (
                             <li key={title} className="pg-card">
-                                <img
+                                <SkeletonImage
                                     src={image}
                                     alt={alt}
                                     width="640"

@@ -1,13 +1,18 @@
 import { useRef } from "react";
 import Button from "@/components/ui/Button/Button";
+import SkeletonImage from "@/components/ui/SkeletonImage/SkeletonImage";
+import SwipeDots from "@/components/ui/SwipeDots/SwipeDots";
 import { attractions } from "@/data/home";
 import useGsap from "@/hooks/useGsap";
+import useSwipeIndex from "@/hooks/useSwipeIndex";
 import { gsap, SplitText } from "@/lib/gsap";
 import { splitWords } from "@/lib/animations";
 import "./Attractions.css";
 
 export default function Attractions() {
     const ref = useRef(null);
+    const trackRef = useRef(null);
+    const [active, goTo] = useSwipeIndex(trackRef, ".things__card");
 
     useGsap(ref, ({ root, q, desktop, track }) => {
         const cards = q(".things__card");
@@ -45,7 +50,7 @@ export default function Attractions() {
         }
 
         // Desktop: pin the section and move the row right -> left
-        const row = q(".things__track")[0];
+        const row = q(".things__row")[0];
         const distance = () => Math.max(0, row.scrollWidth - window.innerWidth);
 
         const move = gsap.to(row, {
@@ -117,7 +122,7 @@ export default function Attractions() {
             aria-labelledby="attractions-title"
             ref={ref}
         >
-            <div className="things__track">
+            <div className="things__row">
                 <div className="things__intro">
                     <h2
                         id="attractions-title"
@@ -134,23 +139,32 @@ export default function Attractions() {
                     </Button>
                 </div>
 
-                {attractions.map(({ title, text, image, alt }) => (
-                    <article key={title} className="things__card">
-                        <img
-                            className="things__img"
-                            src={image}
-                            alt={alt}
-                            width="640"
-                            height="480"
-                            loading="lazy"
-                        />
-                        <div className="things__content">
-                            <h3 className="things__card-title">{title}</h3>
-                            <p className="things__text">{text}</p>
-                        </div>
-                    </article>
-                ))}
+                <div className="things__track" ref={trackRef}>
+                    {attractions.map(({ title, text, image, alt }) => (
+                        <article key={title} className="things__card">
+                            <SkeletonImage
+                                className="things__img"
+                                src={image}
+                                alt={alt}
+                                width="640"
+                                height="480"
+                                loading="lazy"
+                            />
+                            <div className="things__content">
+                                <h3 className="things__card-title">{title}</h3>
+                                <p className="things__text">{text}</p>
+                            </div>
+                        </article>
+                    ))}
+                </div>
             </div>
+
+            <SwipeDots
+                count={attractions.length}
+                index={active}
+                onSelect={goTo}
+                label="attraction"
+            />
 
             <div className="things__progress" aria-hidden="true">
                 <span className="things__bar" />

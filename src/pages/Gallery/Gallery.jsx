@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import PageHeader from "@/components/ui/PageHeader/PageHeader";
+import SkeletonImage from "@/components/ui/SkeletonImage/SkeletonImage";
 import useDocumentTitle from "@/hooks/useDocumentTitle";
 import { galleryAll } from "@/data/pages";
 import "../pages.css";
@@ -106,7 +107,13 @@ export default function Gallery() {
                                         setActive(i);
                                     }}
                                 >
-                                    <img src={src} alt={alt} width="640" height="480" loading="lazy" />
+                                    <SkeletonImage
+                                        src={src}
+                                        alt={alt}
+                                        width="640"
+                                        height="480"
+                                        loading="lazy"
+                                    />
                                     <span className="pg-photo__label">{title}</span>
                                 </button>
                             </li>

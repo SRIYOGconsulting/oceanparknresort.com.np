@@ -1,8 +1,4 @@
-/* ==========================================================
-   Button: pill shape, water rises through it on hover.
-   Pure CSS, so the motion stays smooth on any device.
-   ========================================================== */
-   .btn {
+.btn {
     --btn-bg: var(--color-navy);
     --btn-fg: var(--color-white);
     --btn-fg-hover: var(--color-white);

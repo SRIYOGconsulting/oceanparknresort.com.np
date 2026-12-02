@@ -13,6 +13,7 @@ import "@/styles/variables.css";
 import "@/styles/global.css";
 import "@/styles/sections.css";
 import "@/styles/bubbles.css";
+import "@/styles/skeleton.css";
 
 import App from "./App.jsx";
 

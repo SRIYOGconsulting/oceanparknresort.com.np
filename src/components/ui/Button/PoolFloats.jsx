@@ -1,6 +1,3 @@
-// Small pool toys that live inside the buttons.
-// Decorative only: the wrapper in Button.jsx is aria-hidden.
-
 const Ring = (
     <svg viewBox="0 0 32 32" focusable="false">
         <circle

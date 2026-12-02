@@ -6,6 +6,7 @@ import useDocumentTitle from "@/hooks/useDocumentTitle";
 import { contact } from "@/data/footer";
 import { visitTypes } from "@/data/pages";
 import { openMail } from "@/lib/mailto";
+import Required from "@/components/ui/Required/Required";
 import "../pages.css";
 
 export default function Booking() {
@@ -69,13 +70,12 @@ export default function Booking() {
 
                         <form className="pg-form" onSubmit={onSubmit}>
                             <h2 className="pg-form__title">Booking request</h2>
-                            <p className="pg-form__hint">
-                                Fields marked * are required. Sending opens your
-                                email app with your request filled in.
-                            </p>
+
                             <div className="pg-form__grid">
                                 <div className="pg-field">
-                                    <label htmlFor="b-name">Name *</label>
+                                    <label htmlFor="b-name">
+                                        Name <Required />
+                                    </label>
                                     <input
                                         id="b-name"
                                         name="name"
@@ -85,7 +85,9 @@ export default function Booking() {
                                     />
                                 </div>
                                 <div className="pg-field">
-                                    <label htmlFor="b-phone">Phone *</label>
+                                    <label htmlFor="b-phone">
+                                        Phone <Required />
+                                    </label>
                                     <input
                                         id="b-phone"
                                         name="phone"
@@ -104,7 +106,9 @@ export default function Booking() {
                                     />
                                 </div>
                                 <div className="pg-field">
-                                    <label htmlFor="b-type">Visit type *</label>
+                                    <label htmlFor="b-type">
+                                        Visit type <Required />
+                                    </label>
                                     <select
                                         id="b-type"
                                         name="type"
@@ -120,7 +124,9 @@ export default function Booking() {
                                     </select>
                                 </div>
                                 <div className="pg-field">
-                                    <label htmlFor="b-date">Date *</label>
+                                    <label htmlFor="b-date">
+                                        Date <Required />
+                                    </label>
                                     <input
                                         id="b-date"
                                         name="date"
@@ -155,16 +161,6 @@ export default function Booking() {
                                 </div>
                             </div>
                             <Button type="submit">Send Request</Button>
-                            {sent && (
-                                <p
-                                    className="pg-form__hint"
-                                    role="status"
-                                    style={{ marginTop: "var(--space-2)" }}
-                                >
-                                    Your email app should now be open. If not,
-                                    write to {contact.email}.
-                                </p>
-                            )}
                         </form>
                     </div>
                 </div>

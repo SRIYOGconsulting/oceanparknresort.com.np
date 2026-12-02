@@ -1,15 +1,19 @@
+import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 import Layout from "@/components/layout/Layout/Layout";
+import PageSkeleton from "@/components/ui/PageSkeleton/PageSkeleton";
 import Home from "@/pages/Home/Home";
-import About from "@/pages/About/About";
-import Facilities from "@/pages/Facilities/Facilities";
-import Rates from "@/pages/Rates/Rates";
-import Gallery from "@/pages/Gallery/Gallery";
-import Contact from "@/pages/Contact/Contact";
-import Booking from "@/pages/Booking/Booking";
-import NotFound from "@/pages/NotFound/NotFound";
 // import useBubbles from "@/hooks/useBubbles";
 import useLenis from "@/hooks/useLenis";
+
+// Inner pages load on demand; PageSkeleton shows while their code arrives
+const About = lazy(() => import("@/pages/About/About"));
+const Facilities = lazy(() => import("@/pages/Facilities/Facilities"));
+const Rates = lazy(() => import("@/pages/Rates/Rates"));
+const Gallery = lazy(() => import("@/pages/Gallery/Gallery"));
+const Contact = lazy(() => import("@/pages/Contact/Contact"));
+const Booking = lazy(() => import("@/pages/Booking/Booking"));
+const NotFound = lazy(() => import("@/pages/NotFound/NotFound"));
 
 export default function App() {
     useLenis();
@@ -26,7 +30,14 @@ export default function App() {
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/booking" element={<Booking />} />
             </Route>
-            <Route path="*" element={<NotFound />} />
+            <Route
+                path="*"
+                element={
+                    <Suspense fallback={<PageSkeleton />}>
+                        <NotFound />
+                    </Suspense>
+                }
+            />
         </Routes>
     );
 }

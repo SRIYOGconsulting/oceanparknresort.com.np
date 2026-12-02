@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { Link } from "react-router-dom";
 import Button from "@/components/ui/Button/Button";
+import SkeletonImage from "@/components/ui/SkeletonImage/SkeletonImage";
 import SectionHeader from "@/components/ui/SectionHeader/SectionHeader";
 import { facilities } from "@/data/home";
 import useGsap from "@/hooks/useGsap";
@@ -43,7 +44,7 @@ export default function Facilities() {
                 <ul className="cards cards--facilities">
                     {facilities.map(({ title, text, image, alt }) => (
                         <li key={title} className="card card--outlined">
-                            <img
+                            <SkeletonImage
                                 className="card__image"
                                 src={image}
                                 alt={alt}

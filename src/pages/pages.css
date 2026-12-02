@@ -61,8 +61,6 @@
     font-size: 0.9375rem;
 }
 
-
-
 /* ---------- Photo cards (text over the image) ---------- */
 .pg-cards {
     display: grid;
@@ -105,7 +103,11 @@
     position: absolute;
     inset: auto 0 0 0;
     padding: var(--space-6) var(--space-3) var(--space-3);
-    background: linear-gradient(180deg, rgba(0, 33, 87, 0), rgba(0, 33, 87, 0.9));
+    background: linear-gradient(
+        180deg,
+        rgba(0, 33, 87, 0),
+        rgba(0, 33, 87, 0.9)
+    );
 }
 .pg-card__title {
     margin: 0;
@@ -190,6 +192,7 @@
 }
 .pg-rate__row dd {
     margin: 0;
+    white-space: nowrap;
     font-family: var(--font-heading);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
@@ -310,7 +313,11 @@
     font-family: var(--font-heading);
     font-weight: 600;
     color: var(--color-white);
-    background: linear-gradient(180deg, rgba(0, 33, 87, 0), rgba(0, 33, 87, 0.85));
+    background: linear-gradient(
+        180deg,
+        rgba(0, 33, 87, 0),
+        rgba(0, 33, 87, 0.85)
+    );
 }
 
 .pg-lightbox {
@@ -450,7 +457,7 @@
 }
 .pg-field textarea {
     min-height: 140px;
-    resize: vertical;
+    resize: none;
 }
 .pg-field input:focus,
 .pg-field select:focus,
@@ -470,7 +477,11 @@
     accent-color: var(--color-blue-dark);
 }
 .pg-form .btn {
+    width: 100%;
     margin-top: var(--space-3);
+}
+.pg-req {
+    color: var(--color-required);
 }
 
 .pg-map {
@@ -478,13 +489,17 @@
     overflow: hidden;
     border-radius: 24px;
     aspect-ratio: 21 / 9;
-    background: var(--color-blue-tint);
 }
 .pg-map iframe {
     display: block;
     width: 100%;
     height: 100%;
     border: 0;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+.pg-map.is-loaded iframe {
+    opacity: 1;
 }
 
 @media (max-width: 1023px) {
@@ -549,6 +564,62 @@
     }
     .pg-form {
         padding: var(--space-3);
+    }
+
+    /* Lodging table: each room becomes a small stacked card */
+    .pg-lodging {
+        padding: var(--space-4) var(--space-3);
+    }
+    .pg-table {
+        min-width: 0;
+    }
+    .pg-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+    .pg-table,
+    .pg-table tbody,
+    .pg-table tr,
+    .pg-table th,
+    .pg-table td {
+        display: block;
+    }
+    .pg-table tbody tr {
+        padding: var(--space-2) 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .pg-table tbody tr:first-child {
+        padding-top: 0;
+        border-top: 0;
+    }
+    .pg-table tbody th,
+    .pg-table td {
+        padding: 0;
+        border-top: 0;
+    }
+    .pg-table tbody th {
+        margin-bottom: 6px;
+        font-family: var(--font-heading);
+        font-size: 1.0625rem;
+        font-weight: 600;
+    }
+    .pg-table td {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--space-2);
+        padding: 4px 0;
+    }
+    .pg-table td::before {
+        content: attr(data-label);
+        font-family: var(--font-body);
+        font-size: 0.9375rem;
+        font-weight: 500;
+        color: #8fd6f3;
     }
     .pg-map {
         aspect-ratio: 4 / 3;
