@@ -1,7 +1,3 @@
-/* Loading placeholders (skeletons).
-   .skeleton        any block that stands in for content
-   .skel-img        an <img> that shimmers until it has loaded (see SkeletonImage) */
-
 :root {
     --skeleton-base: #d6e9f4;
     --skeleton-shine: #eef8fd;
