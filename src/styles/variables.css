@@ -5,9 +5,9 @@
     --color-blue: #0095d9;
 
     /* Extra shades (derived from the brand colors) */
-    --color-blue-dark: #0077ae; /* links/text on white, hover state */
-    --color-blue-tint: #e8f6fc; /* light section backgrounds */
-    --color-navy-soft: #1a3a6e; /* hover on navy */
+    --color-blue-dark: #0077ae;
+    --color-blue-tint: #e8f6fc;
+    --color-navy-soft: #1a3a6e;
 
     /* Semantic roles */
     --bg: var(--color-white);
@@ -27,27 +27,27 @@
     --radius: 12px;
 
     /* 8px spacing scale */
-    --space-1: 0.5rem; /* 8  */
-    --space-2: 1rem; /* 16 */
-    --space-3: 1.5rem; /* 24 */
-    --space-4: 2rem; /* 32 */
-    --space-5: 2.5rem; /* 40 */
-    --space-6: 3rem; /* 48 */
-    --space-7: 4rem; /* 64 */
-    --space-8: 5rem; /* 80 */
+    --space-1: 0.5rem;
+    --space-2: 1rem;
+    --space-3: 1.5rem;
+    --space-4: 2rem;
+    --space-5: 2.5rem;
+    --space-6: 3rem;
+    --space-7: 4rem;
+    --space-8: 5rem;
 
     --header-height: 80px;
     --border: #e3e8ef;
 
-    --gutter: var(--space-6); /* 48px side padding */
-    --page-max: none; /* full width; set e.g. 1600px to cap on huge screens */
+    --gutter: var(--space-6);
+    --page-max: none;
 
-    --section-y: 6rem; /* 96px between sections */
+    --section-y: 6rem;
 }
 
 @media (max-width: 1023px) {
     :root {
-        --gutter: var(--space-3); /* 24px on tablet/mobile */
-        --section-y: 4rem; /* 64px */
+        --gutter: var(--space-3);
+        --section-y: 4rem;
     }
 }
