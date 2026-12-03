@@ -7,7 +7,6 @@ export default function Layout() {
     const { pathname, hash } = useLocation();
     const isHome = pathname === "/";
 
-    // Every page starts at the top, unless the link points at a section (#id)
     useEffect(() => {
         if (hash) {
             const target = document.getElementById(

@@ -7,7 +7,6 @@ export default function CtaPanel({ title, text, from = "tint", children }) {
     const ref = useRef(null);
 
     useGsap(ref, ({ root, q, track }) => {
-        // Title: letters wave in
         track(
             SplitText.create(q(".cta__title")[0], {
                 type: "words,chars",

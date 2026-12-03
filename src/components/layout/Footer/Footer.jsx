@@ -14,7 +14,6 @@ export default function Footer() {
         <footer className="footer">
             <div className="footer__inner">
                 <div className="footer__grid">
-                    {/* Brand */}
                     <div className="footer__brand">
                         <Link to="/" aria-label="Ocean Park & Resort, home">
                             <img
@@ -52,7 +51,6 @@ export default function Footer() {
                         </ul>
                     </div>
 
-                    {/* Explore */}
                     <nav
                         className="footer__col"
                         aria-labelledby="footer-explore"
@@ -69,7 +67,6 @@ export default function Footer() {
                         </ul>
                     </nav>
 
-                    {/* Facilities */}
                     <div className="footer__col">
                         <h2 className="footer__heading">Facilities</h2>
                         <ul className="footer__list">
@@ -81,7 +78,6 @@ export default function Footer() {
                         </ul>
                     </div>
 
-                    {/* Contact */}
                     <div className="footer__col">
                         <h2 className="footer__heading">Contact</h2>
                         <address className="footer__address">

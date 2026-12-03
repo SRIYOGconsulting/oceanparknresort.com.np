@@ -20,7 +20,6 @@ export default function Navbar() {
     const { pathname } = useLocation();
     const isHome = pathname === "/";
 
-    // Transparent only on the home page, at the top, with the menu closed
     const transparent = isHome && !scrolled && !open;
 
     useEffect(() => setOpen(false), [pathname]);
@@ -45,7 +44,6 @@ export default function Navbar() {
             }`}
         >
             <div className="navbar__inner">
-                {/* Section 1: Logo */}
                 <div className="navbar__left">
                     <Link
                         to="/"
@@ -56,7 +54,6 @@ export default function Navbar() {
                     </Link>
                 </div>
 
-                {/* Section 2: Links */}
                 <nav
                     id="main-menu"
                     className={`navbar__center ${open ? "is-open" : ""}`}
@@ -89,7 +86,6 @@ export default function Navbar() {
                     </Button>
                 </nav>
 
-                {/* Section 3: Button (desktop) + toggle (mobile) */}
                 <div className="navbar__right">
                     <Button
                         to="/booking"

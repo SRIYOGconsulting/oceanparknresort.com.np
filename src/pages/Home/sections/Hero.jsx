@@ -29,10 +29,8 @@ export default function Hero() {
         const title = q(".hero__title")[0];
         const countEls = q("[data-count]");
 
-        // Hide until the split is ready (autoSplit may wait for fonts)
         gsap.set(title, { autoAlpha: 0 });
 
-        // Title: lines slide up out of a mask
         track(
             SplitText.create(title, {
                 type: "lines",
@@ -51,7 +49,6 @@ export default function Hero() {
             })
         );
 
-        // Background: slow zoom-out on load, gentle parallax on scroll
         gsap.from(q(".hero__bg"), {
             scale: 1.2,
             duration: 2.4,
@@ -102,7 +99,6 @@ export default function Hero() {
                 1.2
             );
 
-        // Count-up on the numeric facts
         const originals = countEls.map((el) => el.textContent);
         countEls.forEach((el, i) => {
             const progress = { p: 0 };

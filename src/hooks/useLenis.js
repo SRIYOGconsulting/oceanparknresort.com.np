@@ -2,7 +2,6 @@ import { useEffect } from "react";
 import Lenis from "lenis";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 
-// Smooth scrolling, driven by GSAP's ticker so ScrollTrigger stays in sync.
 export default function useLenis() {
     useEffect(() => {
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -16,7 +15,6 @@ export default function useLenis() {
         gsap.ticker.add(tick);
         gsap.ticker.lagSmoothing(0);
 
-        // Images / video change layout height once they load
         const refresh = () => ScrollTrigger.refresh();
         window.addEventListener("load", refresh);
 

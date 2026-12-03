@@ -17,10 +17,8 @@ export default function Attractions() {
     useGsap(ref, ({ root, q, desktop, track }) => {
         const cards = q(".things__card");
 
-        // Heading words rise in
         track(splitWords(q(".things__title")[0]));
 
-        // Intro text + button fade up
         gsap.from(q(".things__desc, .things__intro .btn"), {
             y: 24,
             opacity: 0,
@@ -32,7 +30,6 @@ export default function Attractions() {
             scrollTrigger: { trigger: root, start: "top 80%" },
         });
 
-        // Mobile: native swipe strip, just fade the cards in
         if (!desktop) {
             gsap.from(cards, {
                 y: 40,
@@ -49,7 +46,6 @@ export default function Attractions() {
             return undefined;
         }
 
-        // Desktop: pin the section and move the row right -> left
         const row = q(".things__row")[0];
         const distance = () => Math.max(0, row.scrollWidth - window.innerWidth);
 
@@ -67,7 +63,6 @@ export default function Attractions() {
             },
         });
 
-        // Progress bar
         gsap.fromTo(
             q(".things__bar"),
             { scaleX: 0 },
@@ -84,7 +79,6 @@ export default function Attractions() {
             }
         );
 
-        // Each card: title letters + text appear as the card slides into view
         cards.forEach((card) => {
             const split = track(
                 SplitText.create(card.querySelector(".things__card-title"), {

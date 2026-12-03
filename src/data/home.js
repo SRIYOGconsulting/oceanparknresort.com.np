@@ -8,7 +8,6 @@ import restaurant from "../assets/images/home/restaurant.jpg";
 import gym from "../assets/images/home/health-club.jpg";
 import aboutImage from "../assets/images/home/about.jpg";
 
-// Gallery preview: pick 6 of the 15 photos from the old images/gallery folder
 import g1 from "../assets/images/gallery/1.jpg";
 import g2 from "../assets/images/gallery/2.jpg";
 import g3 from "../assets/images/gallery/3.jpg";

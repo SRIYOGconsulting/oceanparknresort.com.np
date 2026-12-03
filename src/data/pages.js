@@ -44,8 +44,6 @@ export const facilityDetails = [
     },
 ];
 
-// Every facility shown on the Facilities page, in the same order as the
-// footer links. Each title becomes the section's id (e.g. "wave-pool").
 const byTitle = (list, title) => list.find((item) => item.title === title);
 
 export const facilitySections = [
@@ -81,7 +79,6 @@ export const activities = [
     },
 ];
 
-// Prices in NRs
 export const rateGroups = [
     {
         title: "Swimming",

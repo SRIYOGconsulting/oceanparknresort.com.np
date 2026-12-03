@@ -1,9 +1,5 @@
 import { gsap, ScrollTrigger, SplitText } from "@/lib/gsap";
 
-/**
- * Words rise into place when the element scrolls into view.
- * autoSplit re-splits on resize / font load, so line breaks stay correct.
- */
 export function splitWords(el, { start = "top 85%", delay = 0 } = {}) {
     return SplitText.create(el, {
         type: "words",
@@ -23,10 +19,6 @@ export function splitWords(el, { start = "top 85%", delay = 0 } = {}) {
     });
 }
 
-/**
- * Cards fade/slide up in batches as they enter the viewport,
- * and their photos settle from a slight zoom.
- */
 export function revealCards(cards) {
     if (!cards.length) return;
 

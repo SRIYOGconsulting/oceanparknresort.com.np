@@ -17,10 +17,8 @@ export default function GalleryPreview() {
     useGsap(ref, ({ root, q, desktop, track }) => {
         const cards = q(".look__card");
 
-        // Heading words rise in
         track(splitWords(q(".look__title")[0]));
 
-        // Intro text + button fade up
         gsap.from(q(".look__desc, .look__intro .btn"), {
             y: 24,
             opacity: 0,
@@ -32,7 +30,6 @@ export default function GalleryPreview() {
             scrollTrigger: { trigger: root, start: "top 80%" },
         });
 
-        // Mobile: native swipe strip, just fade the cards in
         if (!desktop) {
             gsap.from(cards, {
                 y: 40,
@@ -49,7 +46,6 @@ export default function GalleryPreview() {
             return undefined;
         }
 
-        // Desktop: pin the section and move the row right -> left
         const row = q(".look__row")[0];
         const distance = () => Math.max(0, row.scrollWidth - window.innerWidth);
 
@@ -67,7 +63,6 @@ export default function GalleryPreview() {
             },
         });
 
-        // Progress bar
         gsap.fromTo(
             q(".look__bar"),
             { scaleX: 0 },
@@ -84,7 +79,6 @@ export default function GalleryPreview() {
             }
         );
 
-        // Each card: caption letters appear as the card slides into view
         cards.forEach((card) => {
             const split = track(
                 SplitText.create(card.querySelector(".look__card-title"), {

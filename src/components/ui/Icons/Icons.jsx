@@ -1,5 +1,3 @@
-// Small stroke icons (24px grid, inherit colour from `color`).
-
 const base = {
     width: 24,
     height: 24,

@@ -1,10 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
 
-/**
- * For a horizontal scroll-snap strip: tells which item is currently at the start
- * of the strip, and gives a function to scroll to an item.
- * The strip element must be `position: relative` (items measure from it).
- */
 export default function useSwipeIndex(ref, itemSelector) {
     const [index, setIndex] = useState(0);
 
@@ -31,7 +26,6 @@ export default function useSwipeIndex(ref, itemSelector) {
                 }
             });
 
-            // The last card can never reach the start edge, so catch the end of the strip
             if (el.scrollLeft + el.clientWidth >= el.scrollWidth - 2) {
                 best = items.length - 1;
             }

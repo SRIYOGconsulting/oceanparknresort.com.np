@@ -7,7 +7,6 @@ import useDocumentTitle from "@/hooks/useDocumentTitle";
 import { facilitySections, conferenceHall, activities } from "@/data/pages";
 import "../pages.css";
 
-// Keeps anchor targets clear of the fixed header when linked from the footer
 const anchorOffset = {
     scrollMarginTop: "calc(var(--header-height) + var(--space-4))",
 };

@@ -39,7 +39,6 @@
     --header-height: 80px;
     --border: #e3e8ef;
 
-    /* Page width, used by navbar, hero and every section */
     --gutter: var(--space-6); /* 48px side padding */
     --page-max: none; /* full width; set e.g. 1600px to cap on huge screens */
 

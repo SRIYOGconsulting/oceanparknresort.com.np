@@ -13,7 +13,6 @@ export default function About() {
         const media = q(".about__media")[0];
         const img = q(".about__image")[0];
 
-        // Photo wipes open from the top, then drifts slower than the page
         gsap.fromTo(
             media,
             { clipPath: "inset(0% 0% 100% 0% round 24px)" },
