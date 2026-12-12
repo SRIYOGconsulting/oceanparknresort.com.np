@@ -1,4 +1,3 @@
-// Inline SVG icons (no icon library needed). They use currentColor.
 const base = {
     width: 20,
     height: 20,

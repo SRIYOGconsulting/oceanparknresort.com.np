@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import logo from "@/assets/images/brand/logo.png";
 import "./Navbar.css";
 import Button from "@/components/ui/Button/Button";
-import { CalendarIcon } from "@/components/ui/Icons/Icons";
+import { CalendarCheck } from "lucide-react";
 
 const links = [
     { to: "/", label: "Home" },
@@ -20,6 +20,7 @@ export default function Navbar() {
     const { pathname } = useLocation();
     const isHome = pathname === "/";
 
+    // Transparent only on the home page, at the top, with the menu closed
     const transparent = isHome && !scrolled && !open;
 
     useEffect(() => setOpen(false), [pathname]);
@@ -44,6 +45,7 @@ export default function Navbar() {
             }`}
         >
             <div className="navbar__inner">
+                {/* Section 1: Logo */}
                 <div className="navbar__left">
                     <Link
                         to="/"
@@ -54,6 +56,7 @@ export default function Navbar() {
                     </Link>
                 </div>
 
+                {/* Section 2: Links */}
                 <nav
                     id="main-menu"
                     className={`navbar__center ${open ? "is-open" : ""}`}
@@ -81,7 +84,7 @@ export default function Navbar() {
                         variant="primary"
                         className="navbar__cta navbar__cta--mobile"
                     >
-                        <CalendarIcon width={20} height={20} />
+                        <CalendarCheck size={20} />
                         Book Online
                     </Button>
                 </nav>
@@ -92,7 +95,7 @@ export default function Navbar() {
                         variant={transparent ? "light" : "primary"}
                         className="navbar__cta navbar__cta--desktop"
                     >
-                        <CalendarIcon width={20} height={20} />
+                        <CalendarCheck size={20} />
                         Book Online
                     </Button>
                     <button

@@ -1,12 +1,11 @@
 import PageHeader from "@/components/ui/PageHeader/PageHeader";
 import CtaPanel from "@/components/ui/CtaPanel/CtaPanel";
 import Button from "@/components/ui/Button/Button";
-import SkeletonImage from "@/components/ui/SkeletonImage/SkeletonImage";
 import useDocumentTitle from "@/hooks/useDocumentTitle";
 import { aboutPage } from "@/data/pages";
 import { attractions } from "@/data/home";
 import "../pages.css";
-import { CalendarIcon, ClockIcon, PoolIcon } from "@/components/ui/Icons/Icons";
+import { CalendarCheck, Clock, WavesLadder } from "lucide-react";
 
 const stats = [
     { value: "365", label: "Days open a year" },
@@ -28,7 +27,7 @@ export default function About() {
                 <div className="section__inner">
                     <div className="pg-split">
                         <div className="pg-split__media">
-                            <SkeletonImage
+                            <img
                                 src={aboutPage.image}
                                 alt={aboutPage.alt}
                                 width="800"
@@ -54,9 +53,9 @@ export default function About() {
                                             className="pg-stat__icon"
                                             aria-hidden="true"
                                         >
-                                            {index === 0 && <CalendarIcon />}
-                                            {index === 1 && <ClockIcon />}
-                                            {index === 2 && <PoolIcon />}
+                                            {index === 0 && <CalendarCheck />}
+                                            {index === 1 && <Clock />}
+                                            {index === 2 && <WavesLadder />}
                                         </span>
 
                                         <div className="pg-stat__content">
@@ -93,7 +92,7 @@ export default function About() {
                     <ul className="pg-cards pg-cards--five">
                         {attractions.map(({ title, text, image, alt }) => (
                             <li key={title} className="pg-card">
-                                <SkeletonImage
+                                <img
                                     src={image}
                                     alt={alt}
                                     width="640"
