@@ -146,10 +146,10 @@ export default function Hero() {
 
             <div className="hero__inner">
                 <div className="hero__content">
-                    <h1 id="hero-title" className="hero__title">
-                        Beautiful memories.
+                    <h1 className="hero__title">
+                        Best water park
                         <br />
-                        Unlimited fun.
+                        in Koshi Province.
                     </h1>
 
                     <p className="hero__text">

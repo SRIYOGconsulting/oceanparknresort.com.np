@@ -1,0 +1,34 @@
+.floating-contact {
+    position: fixed;
+    right: var(--space-2);
+    bottom: 20%;
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.floating-contact__btn {
+    display: block;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    padding: 12px;
+    background-color: var(--color-navy);
+}
+
+.floating-contact__btn img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.floating-contact__btn:hover {
+    transform: scale(1.08);
+}
+
+.floating-contact__btn:focus-visible {
+    outline: 3px solid var(--color-navy);
+    outline-offset: 3px;
+}
