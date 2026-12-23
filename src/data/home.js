@@ -14,12 +14,34 @@ import g3 from "../assets/images/gallery/3.jpg";
 import g4 from "../assets/images/gallery/4.jpg";
 import g5 from "../assets/images/gallery/5.jpg";
 import g6 from "../assets/images/gallery/6.jpg";
+import { BedSingle, Dumbbell, User, Utensils} from "lucide-react";
 
 export const about = {
     image: aboutImage,
     alt: "Pools and slides at Ocean Park & Resort",
 };
-
+export const specialFeatures = [
+    {
+        title: "Exciting Water Park",
+        description: "Splash, play and enjoy thrilling water attractions.",
+        icon: User, // Add Lucide icon
+    },
+    {
+        title: "Comfortable Stay",
+        description: "Relax in our cozy and well-equipped rooms.",
+        icon: BedSingle ,
+    },
+    {
+        title: "Fitness & Wellness",
+        description: "Stay active with our gym and wellness facilities.",
+        icon: Dumbbell ,
+    },
+    {
+        title: "Great Dining",
+        description: "Enjoy delicious meals at our restaurant.",
+        icon: Utensils ,
+    },
+];
 export const attractions = [
     {
         title: "Water Park",

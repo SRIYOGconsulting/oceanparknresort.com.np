@@ -3,117 +3,137 @@ import CtaPanel from "@/components/ui/CtaPanel/CtaPanel";
 import Button from "@/components/ui/Button/Button";
 import useDocumentTitle from "@/hooks/useDocumentTitle";
 import { aboutPage } from "@/data/pages";
-import { attractions } from "@/data/home";
+import { attractions, specialFeatures } from "@/data/home";
 import "../pages.css";
 import { CalendarCheck, Clock, WavesLadder } from "lucide-react";
 
 const stats = [
-    { value: "365", label: "Days open a year" },
-    { value: "10 AM – 7 PM", label: "Daily opening hours" },
-    { value: "80 × 50 ft", label: "International standard pool" },
+  { value: "365", label: "Days open a year" },
+  { value: "10 AM – 7 PM", label: "Daily opening hours" },
+  { value: "80 × 50 ft", label: "International standard pool" },
 ];
 
 export default function About() {
-    useDocumentTitle("About Us");
+  useDocumentTitle("About Us");
 
-    return (
-        <>
-            <PageHeader
-                title="About Us"
-                text="A water park and resort in Itahari, built for a day of fun away from the city."
-            />
+  return (
+    <>
+      <PageHeader
+        title="About Us"
+        text="A water park and resort in Itahari, built for a day of fun away from the city."
+      />
 
-            <section className="section">
-                <div className="section__inner">
-                    <div className="pg-split">
-                        <div className="pg-split__media">
-                            <img
-                                src={aboutPage.image}
-                                alt={aboutPage.alt}
-                                width="800"
-                                height="640"
-                            />
-                        </div>
+      <section className="section">
+        <div className="section__inner">
+          <div className="pg-split">
+            <div className="pg-split__media">
+              <img
+                src={aboutPage.image}
+                alt={aboutPage.alt}
+                width="800"
+                height="640"
+              />
+            </div>
 
-                        <div className="pg-split__content">
-                            <h2 className="pg-split__title">
-                                A break from the city, <br /> close to home
-                            </h2>
+            <div className="pg-split__content">
+              <h2 className="pg-split__title">
+                A break from the city, <br /> close to home
+              </h2>
 
-                            {aboutPage.paragraphs.map((p) => (
-                                <p key={p} className="pg-split__text">
-                                    {p}
-                                </p>
-                            ))}
+              {aboutPage.paragraphs.map((p) => (
+                <p key={p} className="pg-split__text">
+                  {p}
+                </p>
+              ))}
 
-                            <ul className="pg-stats">
-                                {stats.map(({ value, label }, index) => (
-                                    <li key={label} className="pg-stat">
-                                        <span
-                                            className="pg-stat__icon"
-                                            aria-hidden="true"
-                                        >
-                                            {index === 0 && <CalendarCheck />}
-                                            {index === 1 && <Clock />}
-                                            {index === 2 && <WavesLadder />}
-                                        </span>
+              <ul className="pg-stats">
+                {stats.map(({ value, label }, index) => (
+                  <li key={label} className="pg-stat">
+                    <span className="pg-stat__icon" aria-hidden="true">
+                      {index === 0 && <CalendarCheck />}
+                      {index === 1 && <Clock />}
+                      {index === 2 && <WavesLadder />}
+                    </span>
 
-                                        <div className="pg-stat__content">
-                                            <strong>{value}</strong>
-                                            <span>{label}</span>
-                                        </div>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
+                    <div className="pg-stat__content">
+                      <strong>{value}</strong>
+                      <span>{label}</span>
                     </div>
-                </div>
-            </section>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+      {/* New */}
+      <section
+        className="section section--tint"
+        aria-labelledby="about-features"
+      >
+        <div className="section__inner">
+          <div className="section-header">
+            <div>
+              <h2 id="about-features" className="section-header__title">
+                What Makes Us Special
+              </h2>
+              <p className="section-header__desc">
+                Adventure, relaxation, and memories worth keeping.
+              </p>
+            </div>
+          </div>
 
-            <section
-                className="section section--tint"
-                aria-labelledby="about-things"
-            >
-                <div className="section__inner">
-                    <div className="section-header">
-                        <div>
-                            <h2
-                                id="about-things"
-                                className="section-header__title"
-                            >
-                                What you will find here
-                            </h2>
-                            <p className="section-header__desc">
-                                Slides, waves, rain and a pool built for real
-                                swimming.
-                            </p>
-                        </div>
-                    </div>
-                    <ul className="pg-cards pg-cards--five">
-                        {attractions.map(({ title, text, image, alt }) => (
-                            <li key={title} className="pg-card">
-                                <img
-                                    src={image}
-                                    alt={alt}
-                                    width="640"
-                                    height="480"
-                                    loading="lazy"
-                                />
-                                <div className="pg-card__content">
-                                    <h3 className="pg-card__title">{title}</h3>
-                                    <p className="pg-card__text">{text}</p>
-                                </div>
-                            </li>
-                        ))}
-                    </ul>
+          <ul className="pg-about__features">
+            {specialFeatures.map(({ title, description, icon: Icon }) => (
+              <li key={title}>
+                <div className="pg-about__features-icon">
+                  <Icon size={30} strokeWidth={1.8} />
                 </div>
-            </section>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-            <CtaPanel title="Want to know some more about us?">
-                <Button to="/contact" variant="light">
-                    Contact Us
-                </Button>
-            </CtaPanel>
-        </>
-    );
+      <section className="section " aria-labelledby="about-things">
+        <div className="section__inner">
+          <div className="section-header ">
+            <div>
+              <h2 id="about-things" className="section-header__title">
+                What you will find here
+              </h2>
+              <p className="section-header__desc">
+                Slides, waves, rain and a pool built for real swimming.
+              </p>
+            </div>
+          </div>
+          <ul className="pg-cards pg-cards--five">
+            {attractions.map(({ title, text, image, alt }) => (
+              <li key={title} className="pg-card">
+                <img
+                  src={image}
+                  alt={alt}
+                  width="640"
+                  height="480"
+                  loading="lazy"
+                />
+                <div className="pg-card__content">
+                  <h3 className="pg-card__title">{title}</h3>
+                  <p className="pg-card__text">{text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <CtaPanel title="Want to know some more about us?">
+        <Button to="/contact" variant="light">
+          Contact Us
+        </Button>
+      </CtaPanel>
+    </>
+  );
 }
