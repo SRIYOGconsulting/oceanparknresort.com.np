@@ -291,9 +291,11 @@
 .pg-included li {
     padding: 8px 16px;
     border-radius: 999px;
-    font-size: 0.9375rem;
+    font-size: 0.7rem;
+    font-weight: 600;
     color: var(--color-navy);
     background: #8fd6f3;
+    
 }
 
 .pg-fineprint {
@@ -602,7 +604,7 @@
     .pg-rates>.pg-rate,
     .pg-rates>.pg-rate:nth-child(n + 4) {
         grid-column: auto;
-        aspect-ratio: 4 / 5;
+        aspect-ratio: auto;
     }
 
     .pg-rates>.pg-rate {
@@ -705,7 +707,9 @@
         font-size: 1.0625rem;
         font-weight: 600;
     }
-
+    .pg-included li {
+        margin: 0 auto;
+    }
     .pg-table td {
         display: flex;
         justify-content: space-between;
