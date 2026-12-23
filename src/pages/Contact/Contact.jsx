@@ -7,6 +7,7 @@ import { openMail } from "@/lib/mailto";
 import EmailLink from "@/components/ui/EmailLink/EmailLink";
 import Required from "@/components/ui/Required/Required";
 import "../pages.css";
+import { Clock10, Mail, MapPin, Phone, UserPlus } from "lucide-react";
 
 export default function Contact() {
     useDocumentTitle("Contact Us");
@@ -41,11 +42,11 @@ export default function Contact() {
                     <div className="pg-columns">
                         <ul className="pg-info">
                             <li className="pg-info__item">
-                                <span className="pg-info__label">Address</span>
+                                <p className="pg-info__label"><MapPin /><span>Address</span></p>
                                 <span>{contact.address}</span>
                             </li>
                             <li className="pg-info__item">
-                                <span className="pg-info__label">Phone</span>
+                                <p className="pg-info__label"><Phone /><span>Phone</span></p>
                                 {contact.phones.map(({ label, href }) => (
                                     <a key={href} href={href}>
                                         {label}
@@ -53,19 +54,15 @@ export default function Contact() {
                                 ))}
                             </li>
                             <li className="pg-info__item">
-                                <span className="pg-info__label">Email</span>
+                                <p className="pg-info__label"><Mail /><span> Email</span></p>
                                 <EmailLink to={contact.email} />
                             </li>
                             <li className="pg-info__item">
-                                <span className="pg-info__label">
-                                    Opening hours
-                                </span>
+                                 <p className="pg-info__label"><Clock10 /><span> Opening hours</span></p>
                                 <span>{contact.hours}</span>
                             </li>
                             <li className="pg-info__item">
-                                <span className="pg-info__label">
-                                    Follow us
-                                </span>
+                                <p className="pg-info__label"><UserPlus /><span> Follow us</span></p>
                                 {social.map(({ label, href }) => (
                                     <a
                                         key={label}
