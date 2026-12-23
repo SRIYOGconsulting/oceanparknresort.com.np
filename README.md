@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Ocean Park & Resort – Existing Website Content & Structure
 
 Purpose: Documentation of the old PHP website (oceanparknresort.com.np) before rebuilding it in React. 
@@ -216,3 +217,7 @@ Button: Send Email. The form posts with no working handler found in the code.
 | 404.php        | NotFound.jsx   | \*          |
 
 Shared components: Navbar (replaces header.php), Footer (replaces footer.php), TopBar, PageTitle, Hero/Slider, Layout.
+=======
+# oceanparknresort.com.np
+ oceanparknresort.com.np
+>>>>>>> 06873aaf7befab1b0320497f2988663e3a4e97e1

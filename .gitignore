@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Logs
 logs
 *.log
@@ -22,3 +23,7 @@ dist-ssr
 *.sln
 *.sw?
 config.bat
+=======
+config.bat
+node_modules
+>>>>>>> 06873aaf7befab1b0320497f2988663e3a4e97e1
