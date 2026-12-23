@@ -14,7 +14,8 @@ import g3 from "../assets/images/gallery/3.jpg";
 import g4 from "../assets/images/gallery/4.jpg";
 import g5 from "../assets/images/gallery/5.jpg";
 import g6 from "../assets/images/gallery/6.jpg";
-import { BedSingle, Dumbbell, User, Utensils} from "lucide-react";
+import { BedSingle, Dumbbell, Utensils} from "lucide-react";
+import { PiPersonSimpleSwimLight } from "react-icons/pi";
 
 export const about = {
     image: aboutImage,
@@ -24,7 +25,7 @@ export const specialFeatures = [
     {
         title: "Exciting Water Park",
         description: "Splash, play and enjoy thrilling water attractions.",
-        icon: User, // Add Lucide icon
+        icon: PiPersonSimpleSwimLight , 
     },
     {
         title: "Comfortable Stay",
