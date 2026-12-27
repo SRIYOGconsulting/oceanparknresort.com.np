@@ -5,6 +5,7 @@ import Attractions from "./sections/Attractions";
 import Facilities from "./sections/Facilities";
 import GalleryPreview from "./sections/GalleryPreview";
 import CtaBand from "./sections/CtaBand";
+import Reviews from "./sections/Reviews";
 
 export default function Home() {
     return (
@@ -14,6 +15,7 @@ export default function Home() {
             <Attractions />
             <Facilities />
             <GalleryPreview />
+            <Reviews />
             <CtaBand />
         </>
     );

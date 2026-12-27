@@ -1,0 +1,46 @@
+.cards--reviews {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+.review__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.review__header .review__quote {
+  display: block;
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-primary);
+  opacity: 0.2;
+}
+
+
+.review__divider {
+  border: 0;
+  border-top: 1px solid var(--border-color);
+  margin: 1.25rem 0;
+}
+
+@media (max-width: 768px) {
+  .cards--reviews {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+
+  .cards--reviews .card--review {
+    flex: 0 0 85%;
+    scroll-snap-align: start;
+  }
+   .review__header .review__quote {
+    font-size: 3.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .review__header .review__quote {
+    font-size: 3rem;
+  }
+}
