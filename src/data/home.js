@@ -7,7 +7,9 @@ import lodging from "../assets/images/home/lodging.jpg";
 import restaurant from "../assets/images/home/restaurant.jpg";
 import gym from "../assets/images/home/health-club.jpg";
 import aboutImage from "../assets/images/home/about.jpg";
-
+import Rahul from "../assets/images/home/reviews-rahul.jpg"
+import Aarav from "../assets/images/home/reviews-aarav.jpg"
+import Suman from "../assets/images/home/reviews-suman.jpg"
 import g1 from "../assets/images/gallery/1.jpg";
 import g2 from "../assets/images/gallery/2.jpg";
 import g3 from "../assets/images/gallery/3.jpg";
@@ -49,7 +51,7 @@ export const reviews = [
     id: 1,
     name: "Rahul Sharma",
     location: "Kathmandu, Nepal",
-    image:"",
+    image:Rahul,
     initials: "RS",
     rating: 5,
     review:
@@ -59,7 +61,7 @@ export const reviews = [
     id: 2,
     name: "Aarav Thapa",
     location: "Pokhara, Nepal",
-    image:"",
+    image:Aarav,
     initials: "AT",
     rating: 5,
     review:
@@ -69,7 +71,7 @@ export const reviews = [
     id: 3,
     name: "Suman Gurung",
     location: "Chitwan, Nepal",
-    image:"",
+    image:Suman,
     initials: "SG",
     rating: 5,
     review:
